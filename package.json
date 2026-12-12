@@ -21,6 +21,6 @@
     "url": "https://github.com/Fuuz-Deployment/factory-sim-sap-odata-mock"
   },
   "devDependencies": {
-    "@plant-sim/sap-ecc": "https://codeload.github.com/Fuuz-Deployment/factory-sim-sap-ecc/tar.gz/ecf6e76d5c9e73803a76d628ca52c1dc21f5bdb9"
+    "@plant-sim/sap-ecc": "https://codeload.github.com/Fuuz-Deployment/factory-sim-sap-ecc/tar.gz/refs/tags/v1.0.0"
   }
 }
