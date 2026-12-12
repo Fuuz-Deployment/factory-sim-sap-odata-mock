@@ -1,6 +1,6 @@
 {
   "name": "factory-sim-sap-odata-mock",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "SAP Gateway OData V2 service (ZPP_PRODORD_SRV) on SAP's open-source fe-mockserver-core, with Basic auth, sap-client and CSRF like a real Gateway. Data from the sap-ecc simulator's seed.",
   "type": "module",
@@ -21,6 +21,6 @@
     "url": "https://github.com/Fuuz-Deployment/factory-sim-sap-odata-mock"
   },
   "devDependencies": {
-    "@plant-sim/sap-ecc": "https://codeload.github.com/Fuuz-Deployment/factory-sim-sap-ecc/tar.gz/refs/tags/v1.0.0"
+    "@plant-sim/sap-ecc": "https://codeload.github.com/Fuuz-Deployment/factory-sim-sap-ecc/tar.gz/refs/tags/v1.0.1"
   }
 }
