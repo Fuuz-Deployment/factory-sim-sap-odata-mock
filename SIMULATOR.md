@@ -14,7 +14,7 @@ plant 1000 data taken from the [sap-ecc](../sap-ecc/README.md) simulator's seed.
 | Users | `RFC_FUUZ` (read and change), `RFC_READ` (read only), password `Fuuz-Sim-1` (`SAP_ODATA_PASSWORD` overrides) |
 
 ```powershell
-cd sims; docker compose -f apps/sap-odata-mock/docker-compose.yml up -d --build
+cd sims; docker compose up -d --build            # from source, on the plant-floor network
 ```
 
 ## The service: ZPP_PRODORD_SRV

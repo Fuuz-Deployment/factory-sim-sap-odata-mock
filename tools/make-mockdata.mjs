@@ -13,13 +13,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Store, Luw } from '../../sap-ecc/src/ecc/store.mjs';
-import { seed } from '../../sap-ecc/src/ecc/seed.mjs';
-import { EccSystem } from '../../sap-ecc/src/ecc/system.mjs';
+import { Store, Luw } from '@plant-sim/sap-ecc/src/ecc/store.mjs';
+import { seed } from '@plant-sim/sap-ecc/src/ecc/seed.mjs';
+import { EccSystem } from '@plant-sim/sap-ecc/src/ecc/system.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'data');
-const preset = JSON.parse(fs.readFileSync(path.join(HERE, '../../sap-ecc/presets/ecc-plant-1000.json'), 'utf8'));
+const preset = JSON.parse(fs.readFileSync(path.join(HERE, '../node_modules/@plant-sim/sap-ecc/presets/ecc-plant-1000.json'), 'utf8'));
 const users = preset.settings?.users || [];
 const full = users.find(u => u.role === 'full') || users[0];
 

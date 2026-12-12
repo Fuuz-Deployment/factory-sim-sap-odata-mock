@@ -1,4 +1,4 @@
-# SAP Gateway OData mock. Runs alone:  docker compose -f apps/sap-odata-mock/docker-compose.yml up -d --build   (from sims/)
+# SAP Gateway OData mock. Runs alone:  docker compose up -d --build   (from source, for development; the installer uses install/docker-compose.yml)
 #
 # On plant-floor at 172.30.0.122, beside the sap-ecc simulator (.121): the OData service an ECC with SAP Gateway
 # serves, http://172.30.0.122:8000/sap/opu/odata/sap/ZPP_PRODORD_SRV/ (host port 8122). Same plant 1000 data as
@@ -6,8 +6,8 @@
 
 services:
   sap-odata-mock:
-    build: { context: ../.., dockerfile: apps/sap-odata-mock/Dockerfile }
-    image: plant-sim/sap-odata-mock:0.1.0
+    build: .
+    image: plant-sim-sap-odata-mock:dev
     hostname: sap-odata
     labels:
       fuuz.sims.sign-in: "user RFC_FUUZ (read and change) or RFC_READ (read only), password Fuuz-Sim-1 (SAP_ODATA_PASSWORD changes it)"

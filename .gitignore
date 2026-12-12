@@ -1,3 +1,6 @@
 node_modules/
-# made by tools/make-mockdata.mjs (the Docker build and the tests run it)
-data/
+dist/
+.data/
+.venv-test/
+.env
+data/   # made by tools/make-mockdata.mjs (the Docker build and the tests run it)
