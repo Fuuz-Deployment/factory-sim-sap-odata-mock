@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.data/
+.venv-test/
+.env
+data/   # made by tools/make-mockdata.mjs (the Docker build and the tests run it)
