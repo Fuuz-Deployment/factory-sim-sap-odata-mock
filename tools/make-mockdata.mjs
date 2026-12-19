@@ -5,9 +5,9 @@
  * same BAPIs Fuuz calls (BAPI_PRODORD_GET_LIST / _GET_DETAIL) and the tables (MARA, MAKT, MARD), and writes one
  * JSON file per entity set into data/ (the mock server's mockdataPath).
  *
- *   node apps/sap-odata-mock/tools/make-mockdata.mjs          (from sims/; the Docker build runs it)
+ *   node tools/make-mockdata.mjs          (npm run data; the result is committed in data/)
  *
- * Dates are relative to the day it runs, as in the ECC seed, so a fresh image always has orders due this week.
+ * Dates are relative to the day it runs, as in the ECC seed, so freshly made data has orders due this week.
  */
 import fs from 'node:fs';
 import os from 'node:os';

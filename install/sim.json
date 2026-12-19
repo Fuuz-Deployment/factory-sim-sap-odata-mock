@@ -12,5 +12,12 @@
     "business"
   ],
   "health": "/health",
-  "open": "/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata"
+  "open": "/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata",
+  "env": {
+    "PORT": "8122",
+    "SAP_CLIENT": "100",
+    "SAP_SID": "EC1",
+    "ODATA_USERS": "RFC_FUUZ:Fuuz-Sim-1:full,RFC_READ:Fuuz-Sim-1:read",
+    "LOG_REQUESTS": "0"
+  }
 }

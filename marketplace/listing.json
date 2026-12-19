@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "visibility": "public",
   "overview": {
-    "tagline": "Part 1 of 2: the SAP OData simulator, running in Docker on your own computer. You connect to it from your own Fuuz flows.",
+    "tagline": "Part 1 of 2: the SAP OData simulator, running on your own computer in the fuuz-sim app. You connect to it from your own Fuuz flows.",
     "categories": [
       "Business Systems"
     ],
@@ -12,14 +12,14 @@
     },
     "description": [
       "An OData V2 service the way an ECC 6.0 with SAP Gateway serves it: production orders for plant 1000, on SAP's own open-source mock server, behind an SAP Gateway front door with logon and CSRF tokens.",
-      "This listing is Part 1 of 2: the simulator itself. It runs in Docker on your own computer, speaks its native protocol on ports 8122, and has its service metadata at http://localhost:8122/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata. Nothing is installed into Fuuz from this listing.",
+      "This listing is Part 1 of 2: the simulator itself. It runs on your own computer in the fuuz-sim app, speaks its native protocol on ports 8122, and has its service metadata at http://localhost:8122/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata. Nothing is installed into Fuuz from this listing.",
       "It has no Fuuz package: call it from your own Fuuz data flows through an HTTP Client device on the device gateway the suite pairs as sims-gateway, the same way you would reach a real SAP Gateway.",
-      "The Factory Simulation Suite installer and launch panel install only the version Fuuz approved on this listing: the release has to come from the approved commit, and its Docker image is pinned by digest."
+      "The fuuz-sim app installs only the version Fuuz approved on this listing: the release has to come from the approved commit."
     ],
     "highlights": [
       {
         "title": "Runs on your computer",
-        "body": "Docker on Windows, macOS or Linux. Its ports listen on localhost only, and http://localhost:8122/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata shows it running."
+        "body": "The fuuz-sim app on Windows, macOS or Linux. Its ports listen on localhost only, and http://localhost:8122/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata shows it running."
       },
       {
         "title": "Answers like the real system",
@@ -56,21 +56,21 @@
     "external": false,
     "externalDetail": "",
     "certs": "",
-    "notes": "Its logons are simulator defaults, for training only. Ports 8122 listen only on your computer (localhost) by default. The image is pulled from ghcr.io/fuuz-deployment, pinned by digest to the approved release."
+    "notes": "Its logons are simulator defaults, for training only. Ports 8122 listen only on your computer (localhost) by default. The fuuz-sim app downloads only the approved release."
   },
   "install": {
     "prerequisites": [
       "A 64-bit Windows 10 or 11, macOS or Linux computer with 8 GB of memory and 10 GB of free disk",
-      "Docker. The installer installs Docker Desktop (Windows, macOS) or Docker Engine (Linux) if you don't have it, and asks first",
+      "Docker, for the Fuuz device gateway (sims-gateway) only: the simulator itself runs in the fuuz-sim app, not in Docker",
       "To use it from Fuuz: a Fuuz tenant and a role that allows Gateway Access"
     ],
     "steps": [
       {
-        "text": "Windows: download Install-SAPOData.cmd from the Factory Simulation Suite's latest release (https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/Install-SAPOData.cmd) and double-click it. macOS or Linux: run curl -fsSL https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.sh | bash -s -- sap-odata-mock",
+        "text": "Install the fuuz-sim app (Factory Simulation Suite) for Windows, macOS or Linux. The installer is not released yet.",
         "image": ""
       },
       {
-        "text": "The installer pulls the approved release, starts the simulator and the shared device gateway, and opens the launch panel at http://localhost:7990. Open SAP OData there, or go to http://localhost:8122/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata.",
+        "text": "In the setup wizard, pick SAP Gateway OData (production orders), then turn it on in the dashboard. Its service metadata is at http://localhost:8122/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata.",
         "image": ""
       },
       {
@@ -78,6 +78,6 @@
         "image": ""
       }
     ],
-    "after": "The launch panel lists SAP OData as running and shows Update when Fuuz approves a newer version."
+    "after": "The fuuz-sim dashboard lists SAP Gateway OData (production orders) as running and offers an update when Fuuz approves a newer version."
   }
 }
