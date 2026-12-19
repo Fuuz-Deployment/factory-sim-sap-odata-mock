@@ -11,12 +11,12 @@
  *                                          cookie); POST/PUT/PATCH/MERGE/DELETE without the token are refused
  *                                          403 "CSRF token validation failed", as on a real Gateway
  *   read-only user                         a "read" user gets 403 on every change
- *   /health                                for Docker
+ *   /health                                for the fuuz-sim app
  *
  * Environment: PORT (8000), SAP_CLIENT (100), SAP_SID (EC1), ODATA_USERS ("USER:password:full|read,…"),
  *              ODATA_PASSWORD (overrides every user's password), LOG_REQUESTS=1.
  * Data: data/*.json, made from the sap-ecc simulator's seed by tools/make-mockdata.mjs. Changes live in memory
- * until the container restarts.
+ * until it restarts.
  */
 import http from 'node:http';
 import crypto from 'node:crypto';

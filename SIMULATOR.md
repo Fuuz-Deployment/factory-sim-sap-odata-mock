@@ -7,15 +7,25 @@ plant 1000 data taken from the [sap-ecc](../sap-ecc/README.md) simulator's seed.
 
 | | |
 |---|---|
-| Container | `sap-odata-mock`, `plant-floor` 172.30.0.122, hostname `sap-odata` |
-| Service | `http://172.30.0.122:8000/sap/opu/odata/sap/ZPP_PRODORD_SRV/` (host `:8122`) |
+| Where it runs | On your computer, in the fuuz-sim app (`PORT=8122`); the Fuuz gateway (in Docker) reaches it at `host.docker.internal:8122` |
+| Service | `http://localhost:8122/sap/opu/odata/sap/ZPP_PRODORD_SRV/` (from the gateway `http://host.docker.internal:8122/…`) |
 | Metadata | `…/ZPP_PRODORD_SRV/$metadata` |
 | System | SID `EC1`, client `100` (`?sap-client=100` optional) |
-| Users | `RFC_FUUZ` (read and change), `RFC_READ` (read only), password `Fuuz-Sim-1` (`SAP_ODATA_PASSWORD` overrides) |
+| Users | `RFC_FUUZ` (read and change), `RFC_READ` (read only), password `Fuuz-Sim-1` (`ODATA_PASSWORD` overrides) |
 
-```powershell
-cd sims; docker compose up -d --build            # from source, on the plant-floor network
+Install: the fuuz-sim installer (Factory Simulation Suite) for Windows, macOS and Linux runs this simulator;
+pick SAP Gateway OData (production orders) in the setup wizard and turn it on in the dashboard.
+
+Run from source (Node.js 22 or later):
+
 ```
+npm ci
+PORT=8122 npm start            # http://localhost:8122/sap/opu/odata/sap/ZPP_PRODORD_SRV/$metadata, /health
+npm test
+```
+
+Without `PORT` it listens on 8000. Other variables: `HOST` (0.0.0.0), `SAP_CLIENT` (100), `SAP_SID` (EC1),
+`ODATA_USERS` (`USER:password:full|read,…`), `ODATA_PASSWORD`, `LOG_REQUESTS=1`.
 
 ## The service: ZPP_PRODORD_SRV
 
@@ -30,9 +40,9 @@ A customer SEGW service of the kind an ECC plant builds for its MES. The definit
 | `StockSet` | `Material`, `Plant`, `StorageLocation` | unrestricted, quality inspection, blocked (read only) |
 | `ConfirmationSet` | `ConfirmationId` | create operation confirmations (order, operation, yield, scrap, final, text) |
 
-The data is made when the image is built (`tools/make-mockdata.mjs`). It seeds a throwaway ECC database and
+The data is made by `tools/make-mockdata.mjs` (`npm run data`) and committed in `data/`. It seeds a throwaway ECC database and
 reads it through the BAPIs and tables, so orders, operations, materials and stock match the sap-ecc simulator
-**as seeded**. Dates are relative to the build day.
+**as seeded**. Dates are relative to the day it was made.
 
 ## What a client meets, as on a real SAP Gateway
 
@@ -54,7 +64,7 @@ reads it through the BAPIs and tables, so orders, operations, materials and stoc
 - **No business logic.** A confirmation is stored, but it does not change the operation's confirmed yield or
   the order's status. The sap-ecc simulator is where BAPIs, LUWs and locks behave like ECC. This app is about the
   OData protocol.
-- **Changes live in memory** and are gone when the container restarts.
+- **Changes live in memory** and are gone when the simulator restarts.
 - **ETags** come back as `@odata.etag` in each entry. SAP Gateway V2 puts them in `__metadata.etag`. This is the
   mock server's format.
 - **One service.** The S/4HANA released APIs (`API_PRODUCTION_ORDER_2_SRV` and others) are not modeled; their
